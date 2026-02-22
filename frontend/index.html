@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Assignment</title>
+</head>
+<body>
+    <h1>Frontend (Node/Express)</h1>
+    <div id="result">Loading...</div>
+
+    <script>
+        // Browser asks Node.js (Port 3000), 
+        // Node.js will use the Env Var to ask Python (Port 5000)
+        fetch('/api/data')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('result').innerText = data.message;
+            })
+            .catch(err => {
+                document.getElementById('result').innerText = "Error connecting";
+            });
+    </script>
+</body>
+</html>
